@@ -19,21 +19,21 @@ const portfolioVideos = [
     title: "Bringing Brands to Life",
     description: "Creative advertisements designed to showcase products, capture attention, and connect brands with their target audience.",
     thumbnail: "assets/images/ads-thumbnail.svg",
-    videoUrl: "ads video.MOV"
+    videoUrl: "IMG_4809.MP4"
   },
   {
     category: "UGC VIDEOS",
     title: "Content That Connects",
     description: "Engaging user-generated-style content designed to feel relatable, authentic, and engaging.",
     thumbnail: "assets/images/ugc-thumbnail.svg",
-    videoUrl: "IMG_2865.MOV"
+    videoUrl: "IMG_4765.MOV"
   },
   {
     category: "SHORT FILMS",
     title: "Stories Through Motion",
     description: "Creative short-form visual storytelling that combines cinematic scenes, editing, and compelling narratives.",
     thumbnail: "assets/images/short-film-thumbnail.svg",
-    videoUrl: "story telling.MOV"
+    videoUrl: "IMG_4493.MOV"
   }
 ];
 
