@@ -37,6 +37,21 @@ const portfolioVideos = [
   }
 ];
 
+const featuredWorks = [
+  {
+    label: "TEAM LEAD / EDUCATION",
+    title: "BIOLENS LAB TECH",
+    description: "I worked as a Technical Team Lead, where I taught and guided students on how to create AI-powered videos using Google Flow.",
+    videoUrl: "VID-20261213-WA0057.mp4"
+  },
+  {
+    label: "FOUNDER / CREATIVE LEARNING",
+    title: "CLIPVORA MEDIA",
+    description: "Clipvora Media is a creative learning initiative I founded to teach people how to create AI-powered videos using just their mobile phones.",
+    videoUrl: "VID-20261213-WA0058.mp4"
+  }
+];
+
 const qs = (selector, parent = document) =>
   parent.querySelector(selector);
 
@@ -132,6 +147,37 @@ function renderPortfolio() {
   });
 
   setupPortfolioVideoPlayback();
+}
+
+function renderFeaturedWorks() {
+  const grid = qs("#featured-work-grid");
+
+  featuredWorks.forEach((work, index) => {
+    const card = document.createElement("article");
+    card.className = `featured-work-card reveal reveal-delay-${index + 1}`;
+    if (index % 2 === 1) {
+      card.classList.add("featured-work-card-reversed");
+    }
+
+    card.innerHTML = `
+      <div class="featured-work-copy">
+        <p class="featured-work-label">${work.label}</p>
+        <h3>${work.title}</h3>
+        <p class="featured-work-description">${work.description}</p>
+      </div>
+      <div class="featured-work-media">
+        <video
+          src="${work.videoUrl}"
+          controls
+          playsinline
+          preload="metadata"
+          aria-label="${work.title} featured video"
+        ></video>
+      </div>
+    `;
+
+    grid.appendChild(card);
+  });
 }
 
 
@@ -375,6 +421,8 @@ function setupReveals() {
 setContactDetails();
 
 renderPortfolio();
+
+renderFeaturedWorks();
 
 setupNavigation();
 

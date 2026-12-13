@@ -248,10 +248,94 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--jade); outline-
   line-height: 1.65;
 }
 
+.featured-work-grid {
+  display: grid;
+  gap: 18px;
+  margin-top: 40px;
+}
+
+.featured-work-card {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+  min-width: 0;
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(125deg, rgba(17, 34, 56, .78), rgba(7, 16, 28, .92));
+  transition: transform .4s var(--ease), border-color .35s ease, box-shadow .35s ease;
+}
+
+.featured-work-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--line-strong);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .2);
+}
+
+.featured-work-card-reversed .featured-work-copy {
+  order: 2;
+}
+
+.featured-work-card-reversed .featured-work-media {
+  order: 1;
+}
+
+.featured-work-label {
+  margin-bottom: 18px;
+  color: var(--cyan);
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+.featured-work-copy h3 {
+  margin-bottom: 17px;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(1.65rem, 3vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -.055em;
+}
+
+.featured-work-description {
+  max-width: 480px;
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: .86rem;
+  line-height: 1.8;
+}
+
+.featured-work-media {
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--ink-deep);
+}
+
+.featured-work-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--ink-deep);
+}
+
 @media (max-width: 760px) {
   .portfolio-grid {
     grid-template-columns: 1fr;
     gap: 14px;
+  }
+
+  .featured-work-card {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .featured-work-card-reversed .featured-work-copy,
+  .featured-work-card-reversed .featured-work-media {
+    order: initial;
   }
 
   .portfolio-card {
